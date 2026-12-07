@@ -531,3 +531,17 @@ body {
     justify-content: flex-start;
   }
 }
+
+/* --- Project Seminar 1 / 2 groups --- */
+.period-heading {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 2.25rem 0 1rem;
+  color: var(--text);
+}
+
+.progress-root > .period-heading:first-child,
+.documents-root > .period-heading:first-child {
+  margin-top: 0.5rem;
+}
