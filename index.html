@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Master thesis: constructions of Hamiltonian (k,g)-graphs — aim, results, progress, code, literature and documents." />
+  <meta name="description" content="Master thesis: Hamiltonian constructions for (k,g)-graphs — aim, weekly progress, literature, and documents." />
   <title>Master thesis — Hamiltonian (k,g)-graphs</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,10 +16,8 @@
   <header class="topbar">
     <a href="#intro" class="topbar-brand">Thesis</a>
     <nav class="topbar-nav" aria-label="Main">
+      <a href="#intro" class="topbar-link">Intro</a>
       <a href="#aim" class="topbar-link">Aim</a>
-      <a href="#seminar" class="topbar-link">Project Seminar 2</a>
-      <a href="#results" class="topbar-link">Results</a>
-      <a href="#code" class="topbar-link">Code &amp; demo</a>
       <a href="#progress" class="topbar-link">Progress</a>
       <a href="#literature" class="topbar-link">Literature</a>
       <a href="#documents" class="topbar-link">PDFs</a>
@@ -30,11 +28,11 @@
   <main id="main">
     <section id="intro" class="section section--hero section--alt" aria-labelledby="intro-heading">
       <div class="wrap">
-        <p class="eyebrow">Master thesis · Applied Informatics · FMFI UK</p>
+        <p class="eyebrow">Master thesis</p>
         <h1 id="intro-heading" class="hero-title">Constructions of Hamiltonian graphs with prescribed parameters</h1>
         <p class="hero-lead">Bc. Jakub Šmihuľa</p>
-        <p class="hero-advisor">Supervisor: doc. RNDr. Tatiana Jajcayová, PhD.</p>
-        <p class="hero-sub">Cages and record graphs, Hamiltonian cycles, graph lifts, algorithms and large computational experiments.</p>
+        <p class="hero-advisor">Advisor: doc. RNDr. Tatiana Jajcayová, PhD.</p>
+        <p class="hero-sub">Extremal graph theory, cages and record graphs, algorithms and experiments.</p>
       </div>
     </section>
 
@@ -43,269 +41,114 @@
         <h2 id="aim-heading" class="section-heading">Aim and motivation</h2>
         <div class="prose">
           <p>
-            A <strong>(k, g)-graph</strong> is a <span class="math">k</span>-regular graph whose shortest cycle has length <span class="math">g</span>.
-            The smallest <span class="math">(k, g)</span>-graph is a <strong>cage</strong>; cages are known only for a few pairs <span class="math">(k, g)</span>,
-            and the smallest known <span class="math">(k, g)</span>-graph is called a <strong>record graph</strong>.
-            Sachs (1963) showed that a Hamiltonian <span class="math">(k, g)</span>-graph exists for every <span class="math">k, g</span>,
-            but his construction is very large. It is believed that every cage except the Petersen graph is Hamiltonian.
+            Constructions of cages and record graphs, and the study of their properties, are a very active area in extremal graph theory.
+            For each pair of parameters <span class="math">(k, g)</span> there exist infinitely many <span class="math">(k, g)</span>-graphs.
+            The graph of smallest order <span class="math">n(k, g)</span> among them is a <strong>(k, g)-cage</strong>.
+            Cages are known only for few parameter pairs; proving that a given graph is a cage is computationally very hard.
+            The smallest known <span class="math">(k, g)</span>-graph not yet proven to be a cage is a <strong>record graph</strong> <span class="math">rec(k, g)</span>.
+            Sachs proved that a Hamiltonian <span class="math">(k, g)</span>-graph exists for every <span class="math">k, g</span>, but his construction is very large, and it is believed that every cage except the Petersen graph is Hamiltonian; understanding Hamiltonicity of cages and record graphs is therefore a natural and difficult problem.
           </p>
           <p>
             <strong>Aim.</strong>
-            Develop constructions that, from a given <span class="math">(k, g)</span>-graph, produce a Hamiltonian <span class="math">k</span>-regular graph
-            of girth at least <span class="math">g</span>, with order as small as possible, implement them,
-            and test them in extensive computational experiments.
+            Develop graph constructions that, given a <span class="math">(k, g)</span>-graph, produce a Hamiltonian <span class="math">(k, g)</span>-graph,
+            with emphasis on smallest possible order or non-trivial upper bounds.
+            This requires designing and implementing construction algorithms and running substantial computational experiments to test graph properties.
           </p>
           <p>
-            <strong>Approach.</strong>
-            We study two constructions: a <em>greedy chordal search</em> that adds chords to a Hamiltonian cycle,
-            and <em>2-lifts</em>. A lift keeps the degree and never decreases the girth,
-            so the question becomes which lifts are Hamiltonian.
+            <strong>Motivation.</strong>
+            The project sits between combinatorial construction theory and computational mathematics: conjectures and bounds drive the search for explicit graphs,
+            and good algorithms turn those searches into evidence and, ideally, into proofs or sharper bounds.
           </p>
         </div>
       </div>
     </section>
 
-    <section id="seminar" class="section section--alt" aria-labelledby="seminar-heading">
+    <section id="progress" class="section section--alt" aria-labelledby="progress-heading">
       <div class="wrap">
-        <h2 id="seminar-heading" class="section-heading">Project Seminar 2 — materials</h2>
-        <p class="section-lead">Links to everything required for <a href="https://dai.fmph.uniba.sk/w/Course:Project_Seminar_2/sk">Projektový seminár (2)</a>, evaluation on 11 December 2026.</p>
-        <table class="data-table checklist">
-          <thead><tr><th>#</th><th>Requirement</th><th>Where</th></tr></thead>
-          <tbody>
-            <tr><td>1</td><td>Pre-defence presentation</td><td><a href="#documents">Presentations</a> (Project Seminar 1, ITAT 2026)</td></tr>
-            <tr><td>2</td><td>Supervisor's approval</td><td>sent by e-mail by the supervisor</td></tr>
-            <tr><td>3</td><td>Written chapters (≥ 15 pages), front matter, abstracts, bibliography, all chapter titles</td><td><a href="thesis/thesis_draft.pdf">Thesis draft</a> — chapters 1–4 (review part, 29 pages), 91 references, outline of chapters 5–7</td></tr>
-            <tr><td>4</td><td>Implementation with tests, figures, demonstrations</td><td><a href="#code">Code, tests and interactive demo</a>, <a href="#results">results</a>, <a href="#documents">reports</a></td></tr>
-            <tr><td>5</td><td>Key literature (≥ 3 papers)</td><td><a href="#literature">Literature</a></td></tr>
-            <tr><td>6</td><td>Project web page</td><td>this page</td></tr>
-            <tr><td>7</td><td>Use of AI tools</td><td>declared and cited in the thesis (section “Use of AI tools”)</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section id="results" class="section section--prose" aria-labelledby="results-heading">
-      <div class="wrap">
-        <h2 id="results-heading" class="section-heading">Results so far</h2>
-        <div class="prose">
-          <h3 class="sub-heading">1. Hamiltonicity of cages and record graphs</h3>
-          <p>
-            We reduced the Hamiltonian cycle problem to the travelling salesman problem and solved it with the exact solver Concorde
-            (Lin–Kernighan for large instances, the Devana supercomputer for the hardest ones).
-            Every known cage is Hamiltonian except the Petersen graph, and so is every tested record graph
-            (11 graphs, up to 5 376 vertices). The smallest Hamiltonian <span class="math">(3, 5)</span>-graph has 12 vertices.
-            Presented at <a href="thesis/ITAT_2026_presentation.pdf">ITAT 2026</a>.
-          </p>
-
-          <h3 class="sub-heading">2. Greedy chordal search</h3>
-          <p>
-            Start with a cycle <span class="math">C<sub>n</sub></span> (already Hamiltonian) and add chords only between vertices at distance at least
-            <span class="math">g − 1</span>, until the graph is <span class="math">k</span>-regular; if this fails, increase <span class="math">n</span>.
-            Three rules for choosing the next chord were compared. The freedom-based rule gives the smallest graphs
-            (for <span class="math">(3, 7)</span>: 36 vertices, while the cage has 24), but the gap to the Moore bound grows with <span class="math">g</span>.
-          </p>
-        </div>
-        <figure class="figure">
-          <img src="images/greedy-vertices-vs-girth.png" alt="Order of the graphs found by the greedy chordal search variants as a function of the girth" loading="lazy" />
-          <figcaption>Greedy chordal search: order of the resulting graph vs. girth for the three variants, compared with the Moore bound.</figcaption>
-        </figure>
-        <div class="prose">
-          <h3 class="sub-heading">3. Hamiltonian 2-lifts of cubic graphs</h3>
-          <p>
-            <strong>Conjecture.</strong> Every connected cubic graph <span class="math">G</span> with a perfect matching <span class="math">M</span>
-            has a Hamiltonian 2-lift in which no edge of <span class="math">M</span> is crossed and the Hamiltonian cycle uses both lifts of every edge of <span class="math">M</span>.
-          </p>
-          <p>
-            We proposed a construction: it finds in <span class="math">G</span> a closed walk that visits every vertex exactly twice;
-            the first visits go to one layer of the lift and the second visits to the other. The result is a 2-lift with a Hamiltonian cycle
-            whose girth is at least the girth of <span class="math">G</span>.
-          </p>
-        </div>
-        <figure class="figure">
-          <img src="images/petersen-lift.gif" alt="Animation: the Petersen graph with the crossed edges of the signature, and its 20-vertex 2-lift in which the Hamiltonian cycle is drawn edge by edge" loading="lazy" />
-          <figcaption>Output of <code>hamiltonian_lift.py</code> for the Petersen graph, which is not Hamiltonian; its 2-lift is.</figcaption>
-        </figure>
-        <div class="prose">
-          <p>
-            <strong>Computational verification.</strong> The construction was run on all connected cubic graphs with at most 24 vertices,
-            all snarks with at most 36 vertices, all cubic graphs in House of Graphs and random cubic graphs up to 5 000 vertices.
-            Every result was checked by an independent certificate checker.
-          </p>
-        </div>
-        <table class="data-table">
-          <tbody>
-            <tr><th>Graphs tested</th><td>557 931 761</td></tr>
-            <tr><th>Verified runs (graph + perfect matching)</th><td>2 248 717 298</td></tr>
-            <tr><th>Failures</th><td>0</td></tr>
-            <tr><th>Computing time</th><td>2 566 CPU-hours (notebook and the Devana supercomputer)</td></tr>
-          </tbody>
-        </table>
-        <div class="prose">
-          <p>
-            We also found 18 graphs whose lift has a much larger girth than the graph itself (for example 4 → 8),
-            and we checked that iterating 2-lifts does not reach the record graphs: the girth grows by about 1 per doubling of the order.
-          </p>
-          <h3 class="sub-heading">4. Beyond perfect matchings</h3>
-          <p>
-            A graph has a Hamiltonian <span class="math">ℓ</span>-lift exactly when it has a connected <span class="math">2ℓ</span>-multifactor.
-            Consequently every connected 4-regular graph has a Hamiltonian 2-lift, every connected cubic graph has a Hamiltonian 3-lift,
-            and some cubic graphs without a perfect matching also have a Hamiltonian 2-lift.
-            These proofs are new and have not yet been checked independently.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section id="code" class="section section--alt" aria-labelledby="code-heading">
-      <div class="wrap">
-        <h2 id="code-heading" class="section-heading">Code, tests and demo</h2>
-        <p class="section-lead">All code is in Python and is in the repository <a href="https://github.com/schmiqui/master-thesis">schmiqui/master-thesis</a>.</p>
-        <ul class="documents-list">
-          <li class="document-item">
-            <a class="document-link" href="https://schmiqui.github.io/master-thesis/">
-              <span class="document-label">Interactive demo — Hamiltonian 2-lift step by step (runs in the browser)</span>
-              <span class="document-meta">EN</span>
-            </a>
-            <p class="document-note">Enter a cubic graph and watch the construction. <a href="https://schmiqui.github.io/master-thesis/sk.html">Slovak version</a> with a description of the construction.</p>
-          </li>
-          <li class="document-item">
-            <a class="document-link" href="https://github.com/schmiqui/master-thesis/blob/hamiltonian-lift-verification/2_factor_approach/hamiltonian_lift.py">
-              <span class="document-label">The 2-lift construction</span>
-              <span class="document-meta">hamiltonian_lift.py</span>
-            </a>
-          </li>
-          <li class="document-item">
-            <a class="document-link" href="https://github.com/schmiqui/master-thesis/tree/hamiltonian-lift-verification/2_factor_approach/verification">
-              <span class="document-label">Verification: independent certificate checker, unit tests, Slurm scripts, results</span>
-              <span class="document-meta">verification/</span>
-            </a>
-          </li>
-          <li class="document-item">
-            <a class="document-link" href="https://github.com/schmiqui/master-thesis/tree/main/greedy_chordal_search/algorithms">
-              <span class="document-label">Greedy chordal search — four variants</span>
-              <span class="document-meta">greedy_chordal_search/</span>
-            </a>
-          </li>
-          <li class="document-item">
-            <a class="document-link" href="https://github.com/schmiqui/hamiltonicity-of-cages">
-              <span class="document-label">Hamiltonicity of cages (TSP reduction, Concorde)</span>
-              <span class="document-meta">hamiltonicity-of-cages</span>
-            </a>
-          </li>
-        </ul>
-
-        <h3 class="sub-heading">Run it</h3>
-        <pre class="code-block"><code>git clone -b hamiltonian-lift-verification https://github.com/schmiqui/master-thesis.git
-cd master-thesis/2_factor_approach
-pip install -r verification/requirements.txt
-python3 -m unittest discover -s verification/tests      # unit tests and negative controls
-python3 hamiltonian_lift.py                              # example: the Petersen graph
-python3 verification/run_verification.py cub18 snark28   # verify selected graph collections</code></pre>
-
-        <h3 class="sub-heading">Tools and libraries</h3>
-        <ul class="plain-list">
-          <li>Python 3.14, <a href="https://networkx.org/">NetworkX</a> 3.6, matplotlib, NumPy</li>
-          <li><a href="https://www.math.uwaterloo.ca/tsp/concorde.html">Concorde</a> TSP solver and Lin–Kernighan heuristic</li>
-          <li>Graph lists from <a href="https://houseofgraphs.org/">House of Graphs</a> (graph6 format)</li>
-          <li>Supercomputer Devana (NSCC Slovakia, Slurm)</li>
-          <li>LaTeX for the thesis and the reports</li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="progress" class="section" aria-labelledby="progress-heading">
-      <div class="wrap">
-        <h2 id="progress-heading" class="section-heading">Progress</h2>
+        <h2 id="progress-heading" class="section-heading">Weekly progress</h2>
         <div class="progress-root">
           <ol class="progress-timeline">
             <li class="progress-item">
               <div class="progress-aside">
-                <span class="progress-week">2026-W50</span>
-                <span class="progress-range">7–13 Dec 2026</span>
+                <span class="progress-week">2026-W11</span>
+                <span class="progress-range">9–15 Mar 2026</span>
               </div>
               <div class="progress-body">
-                <h3 class="progress-title">Project Seminar 2</h3>
+                <h3 class="progress-title">Studying the literature</h3>
                 <ul class="progress-bullets">
-                  <li>Updated this page with the new results, code, demo and documents.</li>
-                  <li>Pre-defence presentation.</li>
+                  <li>Background reading on cages, record graphs, Hamiltonicity, and related constructions.</li>
                 </ul>
               </div>
             </li>
             <li class="progress-item">
               <div class="progress-aside">
-                <span class="progress-week">2026-W46</span>
-                <span class="progress-range">9–15 Nov 2026</span>
+                <span class="progress-week">2026-W12</span>
+                <span class="progress-range">16–22 Mar 2026</span>
               </div>
               <div class="progress-body">
-                <h3 class="progress-title">Thesis text and literature</h3>
+                <h3 class="progress-title">Greedy chordal search — baseline</h3>
                 <ul class="progress-bullets">
-                  <li>Wrote chapters 1–4 of the thesis (preliminaries, cages, Hamiltonian cycles, constructions and lifts), 29 pages, 91 references.</li>
-                  <li>Literature search: Kotzig's theorem on Euler tours without forbidden transitions, closed walks visiting every vertex twice (Jackson–Wormald).</li>
-                  <li>English summary of the 2-lift results.</li>
+                  <li>Basic greedy chordal search with randomized edge selection.</li>
                 </ul>
               </div>
             </li>
             <li class="progress-item">
               <div class="progress-aside">
-                <span class="progress-week">2026-W44</span>
-                <span class="progress-range">26 Oct–1 Nov 2026</span>
+                <span class="progress-week">2026-W13</span>
+                <span class="progress-range">23–29 Mar 2026</span>
               </div>
               <div class="progress-body">
-                <h3 class="progress-title">Lifts beyond perfect matchings</h3>
+                <h3 class="progress-title">Greedy chordal search — heuristics</h3>
                 <ul class="progress-bullets">
-                  <li>Characterised Hamiltonian ℓ-lifts by connected multifactors; Hamiltonian 2-lifts of 4-regular graphs, 3-lifts of cubic graphs.</li>
-                  <li>Counterexamples and computer checks; report <a href="thesis/ine_pristupy.pdf">ine_pristupy.pdf</a>.</li>
+                  <li>Farthest-first heuristic, freedom-based greedy variant, and backtracking search.</li>
                 </ul>
               </div>
             </li>
             <li class="progress-item">
               <div class="progress-aside">
-                <span class="progress-week">2026-W42</span>
-                <span class="progress-range">12–18 Oct 2026</span>
+                <span class="progress-week">2026-W14</span>
+                <span class="progress-range">30 Mar–5 Apr 2026</span>
               </div>
               <div class="progress-body">
-                <h3 class="progress-title">Large-scale verification of the 2-lift construction</h3>
+                <h3 class="progress-title">Comparison of edge selections</h3>
                 <ul class="progress-bullets">
-                  <li>Verification framework with an independent certificate checker and unit tests.</li>
-                  <li>Runs on all cubic graphs up to 24 vertices and all snarks up to 36 vertices, partly on Devana; 0 failures.</li>
-                  <li>Graphs whose lift has a larger girth; iterated lifts compared with record graphs.</li>
-                  <li>Reports on the results and on the construction.</li>
+                  <li>Compared edge-selection strategies within the greedy chordal search approach.</li>
                 </ul>
               </div>
             </li>
             <li class="progress-item">
               <div class="progress-aside">
-                <span class="progress-week">2026-W41</span>
-                <span class="progress-range">5–11 Oct 2026</span>
+                <span class="progress-week">2026-W15</span>
+                <span class="progress-range">6–12 Apr 2026</span>
               </div>
               <div class="progress-body">
-                <h3 class="progress-title">2-lift construction — web demo</h3>
+                <h3 class="progress-title">2-lift approach — basic construction</h3>
                 <ul class="progress-bullets">
-                  <li>Interactive web demo of the construction based on a closed walk that visits every vertex twice.</li>
+                  <li>Implemented and documented the primitive 2-lift construction pipeline.</li>
                 </ul>
               </div>
             </li>
             <li class="progress-item">
               <div class="progress-aside">
-                <span class="progress-week">2026-W39</span>
-                <span class="progress-range">21–27 Sep 2026</span>
+                <span class="progress-week">2026-W16</span>
+                <span class="progress-range">13–19 Apr 2026</span>
               </div>
               <div class="progress-body">
-                <h3 class="progress-title">ITAT 2026</h3>
+                <h3 class="progress-title">2-lift approach — House of Graphs</h3>
                 <ul class="progress-bullets">
-                  <li>Talk “Hamiltonicity of Cages and Record Graphs” (26 Sep 2026).</li>
+                  <li>Ran experiments on graphs from the House of Graphs database.</li>
                 </ul>
               </div>
             </li>
             <li class="progress-item">
               <div class="progress-aside">
-                <span class="progress-week">2026-W20</span>
-                <span class="progress-range">11–17 May 2026</span>
+                <span class="progress-week">2026-W17</span>
+                <span class="progress-range">20–26 Apr 2026</span>
               </div>
               <div class="progress-body">
-                <h3 class="progress-title">Project Seminar 1</h3>
+                <h3 class="progress-title">2-lift approach — multiple MSTs</h3>
                 <ul class="progress-bullets">
-                  <li>Presentation, website and repository cleanup.</li>
+                  <li>Tested several minimum spanning trees when the primitive 2-lift produced non-Hamiltonian graphs.</li>
                 </ul>
               </div>
             </li>
@@ -323,38 +166,98 @@ python3 verification/run_verification.py cub18 snark28   # verify selected graph
             </li>
             <li class="progress-item">
               <div class="progress-aside">
-                <span class="progress-week">2026-W15–17</span>
-                <span class="progress-range">6–26 Apr 2026</span>
+                <span class="progress-week">2026-W19</span>
+                <span class="progress-range">4–10 May 2026</span>
               </div>
               <div class="progress-body">
-                <h3 class="progress-title">2-lift approach — first version</h3>
+                <h3 class="progress-title">Presentation</h3>
+              </div>
+            </li>
+            <li class="progress-item">
+              <div class="progress-aside">
+                <span class="progress-week">2026-W20</span>
+                <span class="progress-range">11–17 May 2026</span>
+              </div>
+              <div class="progress-body">
+                <h3 class="progress-title">Website and git cleanup</h3>
                 <ul class="progress-bullets">
-                  <li>Basic construction from a 2-factor and a spanning tree of the cycle graph.</li>
-                  <li>Experiments on House of Graphs; trying several spanning trees when the lift was not Hamiltonian.</li>
+                  <li>Refreshed the thesis hub site and cleaned up the repository.</li>
                 </ul>
               </div>
             </li>
             <li class="progress-item">
               <div class="progress-aside">
-                <span class="progress-week">2026-W12–14</span>
-                <span class="progress-range">16 Mar–5 Apr 2026</span>
+                <span class="progress-week">2026-W39</span>
+                <span class="progress-range">21–27 Sep 2026</span>
               </div>
               <div class="progress-body">
-                <h3 class="progress-title">Greedy chordal search</h3>
+                <h3 class="progress-title">ITAT 2026 — Hamiltonicity of cages</h3>
                 <ul class="progress-bullets">
-                  <li>Randomized baseline, farthest-first, freedom-based greedy and backtracking; comparison of the variants.</li>
+                  <li>Talk “Hamiltonicity of Cages and Record Graphs” (26 Sep 2026): every known cage except the Petersen graph and every tested record graph is Hamiltonian (TSP reduction, Concorde, Devana).</li>
                 </ul>
               </div>
             </li>
             <li class="progress-item">
               <div class="progress-aside">
-                <span class="progress-week">2026-W11</span>
-                <span class="progress-range">9–15 Mar 2026</span>
+                <span class="progress-week">2026-W41</span>
+                <span class="progress-range">5–11 Oct 2026</span>
               </div>
               <div class="progress-body">
-                <h3 class="progress-title">Studying the literature</h3>
+                <h3 class="progress-title">2-lift approach — new construction</h3>
                 <ul class="progress-bullets">
-                  <li>Background reading on cages, record graphs, Hamiltonicity and related constructions.</li>
+                  <li>Construction via a closed walk that visits every vertex twice; the first visits go to one layer of the lift, the second visits to the other.</li>
+                  <li><a href="https://schmiqui.github.io/master-thesis/">Interactive web demo</a> of the construction.</li>
+                </ul>
+              </div>
+            </li>
+            <li class="progress-item">
+              <div class="progress-aside">
+                <span class="progress-week">2026-W42</span>
+                <span class="progress-range">12–18 Oct 2026</span>
+              </div>
+              <div class="progress-body">
+                <h3 class="progress-title">2-lift approach — large-scale verification</h3>
+                <ul class="progress-bullets">
+                  <li>Verification with an independent certificate checker and unit tests.</li>
+                  <li>All connected cubic graphs up to 24 vertices, all snarks up to 36 vertices, House of Graphs and random graphs: 557 931 761 graphs, 0 failures (partly on the Devana supercomputer).</li>
+                  <li>18 graphs whose lift has a much larger girth; iterated 2-lifts do not reach the record graphs.</li>
+                </ul>
+              </div>
+            </li>
+            <li class="progress-item">
+              <div class="progress-aside">
+                <span class="progress-week">2026-W44</span>
+                <span class="progress-range">26 Oct–1 Nov 2026</span>
+              </div>
+              <div class="progress-body">
+                <h3 class="progress-title">2-lift approach — beyond perfect matchings</h3>
+                <ul class="progress-bullets">
+                  <li>Hamiltonian ℓ-lifts characterised by connected multifactors: every connected 4-regular graph has a Hamiltonian 2-lift, every connected cubic graph a Hamiltonian 3-lift.</li>
+                </ul>
+              </div>
+            </li>
+            <li class="progress-item">
+              <div class="progress-aside">
+                <span class="progress-week">2026-W46</span>
+                <span class="progress-range">9–15 Nov 2026</span>
+              </div>
+              <div class="progress-body">
+                <h3 class="progress-title">Thesis text</h3>
+                <ul class="progress-bullets">
+                  <li>Chapters 1–4 of the thesis (preliminaries, cages, Hamiltonian cycles, constructions and lifts), 91 references.</li>
+                  <li>Related literature: Kotzig's Euler tours without forbidden transitions, closed walks visiting every vertex twice.</li>
+                </ul>
+              </div>
+            </li>
+            <li class="progress-item">
+              <div class="progress-aside">
+                <span class="progress-week">2026-W50</span>
+                <span class="progress-range">7–13 Dec 2026</span>
+              </div>
+              <div class="progress-body">
+                <h3 class="progress-title">Project Seminar 2</h3>
+                <ul class="progress-bullets">
+                  <li>Presentation, website update.</li>
                 </ul>
               </div>
             </li>
@@ -363,154 +266,154 @@ python3 verification/run_verification.py cub18 snark28   # verify selected graph
       </div>
     </section>
 
-    <section id="literature" class="section section--prose section--alt" aria-labelledby="literature-heading">
+    <section id="literature" class="section section--prose" aria-labelledby="literature-heading">
       <div class="wrap">
-        <h2 id="literature-heading" class="section-heading">Key literature</h2>
-        <p class="section-lead">The full bibliography (91 entries) is in the <a href="thesis/thesis_draft.pdf">thesis draft</a>.</p>
+        <h2 id="literature-heading" class="section-heading">Literature</h2>
         <div class="literature-root">
           <ul class="literature-list">
-            <li class="literature-item">
-              <div class="literature-cite">
-                Exoo, G., &amp; Jajcay, R. (2013). <cite>Dynamic cage survey</cite>. <em>The Electronic Journal of Combinatorics</em>, DS16.
-                <a href="https://doi.org/10.37236/37">DOI: 10.37236/37</a>
-              </div>
-              <p class="literature-role">Cages and record graphs, their known orders and bounds.</p>
-            </li>
-            <li class="literature-item">
-              <div class="literature-cite">
-                Sachs, H. (1963). <cite>Regular graphs with given girth and restricted circuits</cite>.
-                <em>Journal of the London Mathematical Society</em>, s1-38, 423–429.
-                <a href="https://doi.org/10.1112/jlms/s1-38.1.423">DOI: 10.1112/jlms/s1-38.1.423</a>
-              </div>
-              <p class="literature-role">Existence of Hamiltonian (k, g)-graphs; the upper bound we want to improve.</p>
-            </li>
             <li class="literature-item">
               <div class="literature-cite">
                 Eze, L. C., Jajcay, R., Jajcayová, T., &amp; Závacká, D. (2026).
                 <cite>Theoretical and computational approaches to determining sets of orders for (k, g)-graphs</cite>.
                 <em>Discrete Applied Mathematics</em>, 380, 572–587.
-                <a href="https://doi.org/10.1016/j.dam.2025.10.049">DOI: 10.1016/j.dam.2025.10.049</a>
+                <a href="https://doi.org/10.1016/j.dam.2025.10.049" rel="noopener noreferrer">DOI: 10.1016/j.dam.2025.10.049</a>
               </div>
-              <p class="literature-role">Orders of (k, g)-graphs and computational search; background for constructions and bounds.</p>
+              <p class="literature-role">Directly on (k, g)-spectra of orders and computational search; central background for constructions and bounds in this thesis area.</p>
             </li>
             <li class="literature-item">
               <div class="literature-cite">
-                Exoo, G., &amp; Jajcay, R. (2011). <cite>On the girth of voltage graph lifts</cite>.
-                <em>European Journal of Combinatorics</em>, 32(4), 554–562.
-                <a href="https://doi.org/10.1016/j.ejc.2010.12.003">DOI: 10.1016/j.ejc.2010.12.003</a>
+                Exoo, G., &amp; Jajcay, R. (2008). <cite>Dynamic cage survey</cite>. <em>The Electronic Journal of Combinatorics</em>, DS16.
+                <a href="https://www.combinatorics.org/ojs/index.php/eljc/article/view/DS16" rel="noopener noreferrer">Dynamic survey</a>
+              </div>
+            </li>
+            <li class="literature-item">
+              <div class="literature-cite">
+                Sachs, H. (1963). <cite>Regular graphs with given girth and restricted circuits</cite>. <em>Journal of the London Mathematical Society</em>, s1-38, 423–429.
+                <a href="https://doi.org/10.1112/jlms/s1-38.1.423" rel="noopener noreferrer">DOI: 10.1112/jlms/s1-38.1.423</a>
+              </div>
+              <p class="literature-role">Existence of Hamiltonian (k, g)-graphs; the upper bound we want to improve.</p>
+            </li>
+            <li class="literature-item">
+              <div class="literature-cite">
+                Exoo, G., &amp; Jajcay, R. (2011). <cite>On the girth of voltage graph lifts</cite>. <em>European Journal of Combinatorics</em>, 32(4), 554–562.
+                <a href="https://doi.org/10.1016/j.ejc.2010.12.003" rel="noopener noreferrer">DOI: 10.1016/j.ejc.2010.12.003</a>
               </div>
               <p class="literature-role">Girth of lifts; why lifts are a natural tool for (k, g)-graphs.</p>
             </li>
             <li class="literature-item">
               <div class="literature-cite">
-                Bilu, Y., &amp; Linial, N. (2006). <cite>Lifts, discrepancy and nearly optimal spectral gap</cite>.
-                <em>Combinatorica</em>, 26(5), 495–519.
-                <a href="https://doi.org/10.1007/s00493-006-0029-7">DOI: 10.1007/s00493-006-0029-7</a>
+                Bilu, Y., &amp; Linial, N. (2006). <cite>Lifts, discrepancy and nearly optimal spectral gap</cite>. <em>Combinatorica</em>, 26(5), 495–519.
+                <a href="https://doi.org/10.1007/s00493-006-0029-7" rel="noopener noreferrer">DOI: 10.1007/s00493-006-0029-7</a>
               </div>
               <p class="literature-role">2-lifts described by signatures, the notation used in our construction.</p>
             </li>
             <li class="literature-item">
               <div class="literature-cite">
                 Kotzig, A. (1968). <cite>Moves without forbidden transitions in a graph</cite>. <em>Matematický časopis</em>, 18(1), 76–80.
-                <a href="http://dml.cz/dmlcz/136066">dml.cz/dmlcz/136066</a>
+                <a href="http://dml.cz/dmlcz/136066" rel="noopener noreferrer">dml.cz/dmlcz/136066</a>
               </div>
               <p class="literature-role">Euler tours avoiding forbidden transitions; the same mechanism as the switches in our 2-lift construction.</p>
             </li>
             <li class="literature-item">
               <div class="literature-cite">
                 Jackson, B., &amp; Wormald, N. C. (1990). <cite>k-walks of graphs</cite>. <em>Australasian Journal of Combinatorics</em>, 2, 135–146.
-                <a href="https://ajc.maths.uq.edu.au/pdf/2/ocr-ajc-v2-p135.pdf">PDF</a>
+                <a href="https://ajc.maths.uq.edu.au/pdf/2/ocr-ajc-v2-p135.pdf" rel="noopener noreferrer">PDF</a>
               </div>
-              <p class="literature-role">Closed walks that visit every vertex a bounded number of times; our construction looks for one that visits every vertex exactly twice.</p>
+              <p class="literature-role">Closed walks visiting every vertex a bounded number of times; our construction looks for one that visits every vertex exactly twice.</p>
             </li>
             <li class="literature-item">
               <div class="literature-cite">
-                Brinkmann, G., Goedgebeur, J., Hägglund, J., &amp; Markström, K. (2013). <cite>Generation and properties of snarks</cite>.
-                <em>Journal of Combinatorial Theory, Series B</em>, 103(4), 468–488.
-                <a href="https://doi.org/10.1016/j.jctb.2013.05.001">DOI: 10.1016/j.jctb.2013.05.001</a>
+                Coolsaet, K., D'hondt, S., &amp; Goedgebeur, J. (2023). <cite>House of Graphs 2.0: A database of interesting graphs and more</cite>. <em>Discrete Applied Mathematics</em>, 325, 97–107.
+                <a href="https://doi.org/10.1016/j.dam.2022.10.013" rel="noopener noreferrer">DOI: 10.1016/j.dam.2022.10.013</a>
               </div>
-              <p class="literature-role">The lists of snarks used in the verification.</p>
-            </li>
-            <li class="literature-item">
-              <div class="literature-cite">
-                Coolsaet, K., D'hondt, S., &amp; Goedgebeur, J. (2023). <cite>House of Graphs 2.0: A database of interesting graphs and more</cite>.
-                <em>Discrete Applied Mathematics</em>, 325, 97–107.
-                <a href="https://doi.org/10.1016/j.dam.2022.10.013">DOI: 10.1016/j.dam.2022.10.013</a>
-              </div>
-              <p class="literature-role">Source of all tested graph collections.</p>
+              <p class="literature-role">Source of the graph collections used in the experiments.</p>
             </li>
           </ul>
         </div>
       </div>
     </section>
 
-    <section id="documents" class="section" aria-labelledby="documents-heading">
+    <section id="documents" class="section section--alt" aria-labelledby="documents-heading">
       <div class="wrap">
         <h2 id="documents-heading" class="section-heading">Documents</h2>
         <div class="documents-root">
-          <h3 class="sub-heading">Thesis</h3>
           <ul class="documents-list">
             <li class="document-item">
-              <a class="document-link" href="thesis/thesis_draft.pdf">
-                <span class="document-label">Thesis draft (chapters 1–4, outline of chapters 5–7)</span>
-                <span class="document-meta">10 Nov 2026</span>
+              <a class="document-link" href="thesis/MASTER_THESIS.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="document-label">Thesis template</span>
+                <span class="document-meta">MASTER_THESIS.pdf</span>
               </a>
             </li>
             <li class="document-item">
-              <a class="document-link" href="thesis/assignment_en.pdf">
+              <a class="document-link" href="thesis/Presentation_Master_thesis.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="document-label">Presentation</span>
+                <span class="document-meta">Presentation_Master_thesis.pdf</span>
+              </a>
+            </li>
+            <li class="document-item">
+              <a class="document-link" href="thesis/thesis_draft.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="document-label">Thesis draft (chapters 1–4)</span>
+                <span class="document-meta">thesis_draft.pdf</span>
+              </a>
+            </li>
+            <li class="document-item">
+              <a class="document-link" href="thesis/assignment_en.pdf" target="_blank" rel="noopener noreferrer">
                 <span class="document-label">Thesis assignment</span>
-                <span class="document-meta">EN</span>
-              </a>
-              <p class="document-note"><a href="thesis/assignment_sk.pdf">Slovak version</a></p>
-            </li>
-          </ul>
-
-          <h3 class="sub-heading">Presentations</h3>
-          <ul class="documents-list">
-            <li class="document-item">
-              <a class="document-link" href="thesis/ITAT_2026_presentation.pdf">
-                <span class="document-label">Hamiltonicity of Cages and Record Graphs — ITAT 2026</span>
-                <span class="document-meta">26 Sep 2026</span>
+                <span class="document-meta">assignment_en.pdf</span>
               </a>
             </li>
             <li class="document-item">
-              <a class="document-link" href="thesis/Presentation_Master_thesis.pdf">
-                <span class="document-label">Project Seminar 1</span>
-                <span class="document-meta">15 May 2026</span>
-              </a>
-            </li>
-          </ul>
-
-          <h3 class="sub-heading">Reports on the 2-lift construction</h3>
-          <ul class="documents-list">
-            <li class="document-item">
-              <a class="document-link" href="thesis/hamiltonian_2lift_summary_en.pdf">
-                <span class="document-label">Hamiltonian 2-lifts of cubic graphs — summary</span>
-                <span class="document-meta">EN</span>
+              <a class="document-link" href="thesis/ITAT_2026_presentation.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="document-label">ITAT 2026 presentation</span>
+                <span class="document-meta">ITAT_2026_presentation.pdf</span>
               </a>
             </li>
             <li class="document-item">
-              <a class="document-link" href="thesis/konstrukcia_liftu.pdf">
-                <span class="document-label">The construction step by step, with pseudocode</span>
-                <span class="document-meta">SK</span>
+              <a class="document-link" href="thesis/hamiltonian_2lift_summary_en.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="document-label">Hamiltonian 2-lifts — summary</span>
+                <span class="document-meta">hamiltonian_2lift_summary_en.pdf</span>
               </a>
             </li>
             <li class="document-item">
-              <a class="document-link" href="thesis/vysledky_experimentu.pdf">
-                <span class="document-label">Results of the computational verification</span>
-                <span class="document-meta">SK</span>
+              <a class="document-link" href="thesis/konstrukcia_liftu.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="document-label">2-lift construction (SK)</span>
+                <span class="document-meta">konstrukcia_liftu.pdf</span>
               </a>
             </li>
             <li class="document-item">
-              <a class="document-link" href="thesis/grafy_s_vacsim_obvodom.pdf">
-                <span class="document-label">Graphs whose lift has a larger girth</span>
-                <span class="document-meta">SK</span>
+              <a class="document-link" href="thesis/vysledky_experimentu.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="document-label">Verification results (SK)</span>
+                <span class="document-meta">vysledky_experimentu.pdf</span>
               </a>
             </li>
             <li class="document-item">
-              <a class="document-link" href="thesis/ine_pristupy.pdf">
-                <span class="document-label">Hamiltonian lifts beyond perfect matchings</span>
-                <span class="document-meta">SK</span>
+              <a class="document-link" href="thesis/grafy_s_vacsim_obvodom.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="document-label">Graphs with a larger lift girth (SK)</span>
+                <span class="document-meta">grafy_s_vacsim_obvodom.pdf</span>
+              </a>
+            </li>
+            <li class="document-item">
+              <a class="document-link" href="thesis/ine_pristupy.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="document-label">Lifts beyond perfect matchings (SK)</span>
+                <span class="document-meta">ine_pristupy.pdf</span>
+              </a>
+            </li>
+            <li class="document-item">
+              <a class="document-link" href="images/petersen-lift.gif" target="_blank" rel="noopener noreferrer">
+                <span class="document-label">Animation — Hamiltonian 2-lift of the Petersen graph</span>
+                <span class="document-meta">petersen-lift.gif</span>
+              </a>
+            </li>
+            <li class="document-item">
+              <a class="document-link" href="https://schmiqui.github.io/master-thesis/" target="_blank" rel="noopener noreferrer">
+                <span class="document-label">Interactive demo of the 2-lift construction</span>
+                <span class="document-meta">web</span>
+              </a>
+            </li>
+            <li class="document-item">
+              <a class="document-link" href="https://github.com/schmiqui/master-thesis/tree/hamiltonian-lift-verification/2_factor_approach" target="_blank" rel="noopener noreferrer">
+                <span class="document-label">Source code and tests — 2-lifts</span>
+                <span class="document-meta">GitHub</span>
               </a>
             </li>
           </ul>
@@ -518,7 +421,7 @@ python3 verification/run_verification.py cub18 snark28   # verify selected graph
       </div>
     </section>
 
-    <section id="contact" class="section section--prose section--contact section--alt" aria-labelledby="contact-heading">
+    <section id="contact" class="section section--prose section--contact" aria-labelledby="contact-heading">
       <div class="wrap">
         <h2 id="contact-heading" class="section-heading">Contact and repository</h2>
         <ul class="contact-list">
@@ -532,7 +435,7 @@ python3 verification/run_verification.py cub18 snark28   # verify selected graph
           </li>
           <li class="contact-item">
             <span class="contact-label">GitHub</span>
-            <a class="contact-value" href="https://github.com/schmiqui/master-thesis">github.com/schmiqui/master-thesis</a>
+            <a class="contact-value" href="https://github.com/schmiqui/master-thesis" target="_blank" rel="noopener noreferrer">https://github.com/schmiqui/master-thesis</a>
           </li>
           <li class="contact-item contact-item--block">
             <span class="contact-label">Affiliation</span>
@@ -545,10 +448,7 @@ python3 verification/run_verification.py cub18 snark28   # verify selected graph
 
   <footer class="site-footer">
     <div class="wrap site-footer-inner">
-      <p class="footer-line">Last updated: 7 Dec 2026 · Bc. Jakub Šmihuľa</p>
-      <p class="footer-line">
-        Part of the results was obtained using the computational resources of the National competence centre for high performance computing (project code 311070AKF2), funded by the European Regional Development Fund.
-      </p>
+      <p class="footer-line">Last updated: 2026-12-07 · Bc. Jakub Šmihuľa</p>
       <p class="footer-line">
         <a class="footer-link" href="https://github.com/schmiqui/master-thesis">GitHub repository</a>
         <span class="footer-sep" aria-hidden="true">·</span>
